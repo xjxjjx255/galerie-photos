@@ -1,0 +1,45 @@
+[hidden] {
+    display: none !important;
+}
+
+.grille-films {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 600px) {
+    .grille-films {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grille-films {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.carte-film img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.btn-genre.actif {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+/* Le fond sombre derrière la modale */
+#modale-film::backdrop {
+    background-color: rgba(17, 24, 39, 0.75);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}

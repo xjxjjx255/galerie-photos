@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue de films</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="photos.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Galerie photos interractive</h1>
+    <p id="compteur-films" aria-live="polite"></p>
+</header>
+<main>
+
+<div class="filtres-genres" role="group" aria-label="Catégories">
+
+    <button class="btn-genre" data-categorie="Tous" aria-pressed="true">
+        Toutes
+    </button>
+
+    <button class="btn-genre" data-categorie="Nature" aria-pressed="false">
+        Nature
+    </button>
+
+    <button class="btn-genre" data-categorie="Ville" aria-pressed="false">
+        Ville
+    </button>
+
+    <button class="btn-genre" data-categorie="Portrait" aria-pressed="false">
+        Portrait
+    </button>
+
+    <button class="btn-genre" data-categorie="Architecture" aria-pressed="false">
+        Architecture
+    </button>
+
+</div>
+
+<label for="recherche-film">Rechercher (titre ou auteur)</label>
+<input type="search" id="recherche-film">
+
+<label for="tri-films">Trier par :</label>
+
+<select id="tri-films">
+    <option value="date">Date (plus récente d'abord)</option>
+    <option value="titre">Titre (A-Z)</option>
+    <option value="auteur">Auteur (A-Z)</option>
+</select>
+
+<section id="grille-films" class="grille-films"></section>
+
+<p id="message-vide" hidden>
+    Aucune photo ne correspond à votre recherche.
+</p>
+
+<p id="compteur-films"></p>
+
+<dialog id="modale-film">
+    <img id="modale-affiche" alt="">
+    <h2 id="modale-titre"></h2>
+    <p id="modale-infos"></p>
+    <p id="modale-resume"></p>
+    <button id="btn-fermer">Fermer</button>
+</dialog>
+</body>
+</html>
